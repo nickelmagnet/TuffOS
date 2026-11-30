@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = filesystem
+Target = tuffos-release
+
+[Action]
+Description = Re-applying tuffOS identity...
+When = PostTransaction
+Exec = /usr/share/tuffos/apply-release

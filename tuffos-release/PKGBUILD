@@ -1,0 +1,21 @@
+# Maintainer: ore
+pkgname=tuffos-release
+pkgver=1.0
+pkgrel=1
+pkgdesc='tuffOS identity: os-release, login banner, hook that re-applies them after filesystem updates'
+arch=('any')
+license=('MIT')
+depends=('filesystem')
+backup=('etc/profile.d/tuffos-motd.sh')
+source=('os-release'
+        'tuffos-apply-release'
+        'tuffos-release.hook'
+        'tuffos-motd.sh')
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP')
+
+package() {
+  install -Dm644 os-release           "$pkgdir/usr/share/tuffos/os-release"
+  install -Dm755 tuffos-apply-release "$pkgdir/usr/share/tuffos/apply-release"
+  install -Dm644 tuffos-release.hook  "$pkgdir/usr/share/libalpm/hooks/90-tuffos-release.hook"
+  install -Dm644 tuffos-motd.sh       "$pkgdir/etc/profile.d/tuffos-motd.sh"
+}

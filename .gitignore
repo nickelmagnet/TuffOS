@@ -1,0 +1,6 @@
+repo/
+*.pkg.tar.zst
+*.pkg.tar.xz
+*.log
+*/pkg/
+*/src/

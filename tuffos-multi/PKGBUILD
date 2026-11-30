@@ -1,0 +1,14 @@
+# Maintainer: ore
+pkgname=tuffos-multi
+pkgver=1.0
+pkgrel=1
+pkgdesc='tuffOS multi-device: working + Deskflow, Moonlight, Samba (second-PC mode)'
+arch=('any')
+license=('MIT')
+install=tuffos-multi.install
+depends=('tuffos-working'
+         'deskflow'
+         'moonlight-qt'
+         'samba')
+optdepends=('cifs-utils: mount Windows shares from Linux'
+            'sshfs: mount folders over ssh')

@@ -1,0 +1,27 @@
+# Maintainer: ore
+pkgname=tuffos-config
+pkgver=1.0
+pkgrel=1
+pkgdesc='tuffOS default dotfiles (i3, polybar, kitty, redshift, nvim) and zram config'
+arch=('any')
+license=('MIT')
+source=('i3-config'
+        'xinitrc'
+        'polybar-config.ini'
+        'polybar-launch.sh'
+        'kitty.conf'
+        'redshift.conf'
+        'nvim-init.lua'
+        'zram-generator.conf')
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+
+package() {
+  install -Dm644 i3-config           "$pkgdir/etc/skel/.config/i3/config"
+  install -Dm644 xinitrc             "$pkgdir/etc/skel/.xinitrc"
+  install -Dm644 polybar-config.ini  "$pkgdir/etc/skel/.config/polybar/config.ini"
+  install -Dm755 polybar-launch.sh   "$pkgdir/etc/skel/.config/polybar/launch.sh"
+  install -Dm644 kitty.conf          "$pkgdir/etc/skel/.config/kitty/kitty.conf"
+  install -Dm644 redshift.conf       "$pkgdir/etc/skel/.config/redshift/redshift.conf"
+  install -Dm644 nvim-init.lua       "$pkgdir/etc/skel/.config/nvim/init.lua"
+  install -Dm644 zram-generator.conf "$pkgdir/etc/systemd/zram-generator.conf"
+}

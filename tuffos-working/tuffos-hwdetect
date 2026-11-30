@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+GPU_INFO=$(lspci -nn | grep -iE 'vga|3d|display' || true)
+
+if echo "$GPU_INFO" | grep -qi 'intel'; then
+  pacman -S --noconfirm --needed intel-media-driver
+elif echo "$GPU_INFO" | grep -qiE 'amd|ati|radeon'; then
+  pacman -S --noconfirm --needed libva-mesa-driver vulkan-radeon
+fi
+
+systemctl disable tuffos-hwdetect.service 2>/dev/null || true

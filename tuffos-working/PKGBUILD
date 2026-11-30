@@ -1,0 +1,57 @@
+# Maintainer: ore
+pkgname=tuffos-working
+pkgver=1.0
+pkgrel=1
+pkgdesc='tuffOS working: minimal + i3 desktop, kitty, polybar, browser, sound, bluetooth, auto GPU detection'
+arch=('any')
+license=('MIT')
+install=tuffos-working.install
+depends=('tuffos-minimal'
+         'tuffos-config'
+         'base-devel'
+         'pciutils'
+         # display
+         'xorg-server'
+         'xorg-xinit'
+         'xorg-xrandr'
+         'xf86-input-libinput'
+         'mesa'
+         # desktop
+         'i3-wm'
+         'i3status'
+         'polybar'
+         'picom'
+         'dmenu'
+         'kitty'
+         'xterm'
+         'feh'
+         'numlockx'
+         'redshift'
+         'maim'
+         'xclip'
+         'pcmanfm'
+         'polkit-gnome'
+         'ly'
+         # apps
+         'firefox'
+         # fonts
+         'ttf-jetbrains-mono-nerd'
+         'noto-fonts'
+         # sound + bluetooth
+         'pipewire'
+         'pipewire-pulse'
+         'wireplumber'
+         'pavucontrol'
+         'bluez'
+         'bluez-utils'
+         # nvim LSP & treesitter runtime
+         'unzip'
+         'npm')
+source=('tuffos-hwdetect'
+        'tuffos-hwdetect.service')
+sha256sums=('SKIP' 'SKIP')
+
+package() {
+  install -Dm755 tuffos-hwdetect         "$pkgdir/usr/share/tuffos/hwdetect"
+  install -Dm644 tuffos-hwdetect.service "$pkgdir/usr/lib/systemd/system/tuffos-hwdetect.service"
+}

@@ -1,0 +1,7 @@
+# Add this to /etc/pacman.conf ABOVE the [core] section,
+# so tuffOS packages win over anything with the same name.
+# Update the path if you extracted somewhere other than ~/tuffos.
+
+[tuffos]
+SigLevel = Optional TrustAll
+Server = file:///home/ore/tuffos/repo

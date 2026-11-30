@@ -1,0 +1,6 @@
+NAME="tuffOS"
+PRETTY_NAME="tuffOS"
+ID=tuffos
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;143;211;255"

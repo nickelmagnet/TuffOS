@@ -1,0 +1,7 @@
+post_install() {
+  systemctl enable NetworkManager.service sshd.service systemd-zram-setup@zram0.service 2>/dev/null || true
+}
+
+post_upgrade() {
+  post_install
+}

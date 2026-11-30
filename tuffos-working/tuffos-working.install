@@ -1,0 +1,18 @@
+post_install() {
+  systemctl enable ly.service bluetooth.service tuffos-hwdetect.service 2>/dev/null || true
+  systemctl --global enable pipewire.socket pipewire-pulse.socket wireplumber.service 2>/dev/null || true
+
+  # Deploy starter dotfiles to existing non-root users if they don't already have an i3 config
+  while IFS=: read -r username _ uid gid _ homedir _; do
+    if [ "$uid" -ge 1000 ] && [ "$username" != "nobody" ] && [ -d "$homedir" ]; then
+      if [ ! -f "$homedir/.config/i3/config" ]; then
+        cp -rn /etc/skel/. "$homedir/"
+        chown -R "$uid:$gid" "$homedir/.config" "$homedir/.xinitrc" 2>/dev/null || true
+      fi
+    fi
+  done < /etc/passwd
+}
+
+post_upgrade() {
+  post_install
+}

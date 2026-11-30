@@ -1,0 +1,26 @@
+# Maintainer: ore
+pkgname=tuffos-minimal
+pkgver=1.0
+pkgrel=1
+pkgdesc='tuffOS minimal: universal Arch base (Intel/AMD) plus nvim, git, bc, ssh, zram'
+arch=('any')
+license=('MIT')
+install=tuffos-minimal.install
+depends=('tuffos-release'
+         'base'
+         'sudo'
+         'linux'
+         'linux-firmware'
+         'intel-ucode'
+         'amd-ucode'
+         'grub'
+         'efibootmgr'
+         'networkmanager'
+         'openssh'
+         'zram-generator'
+         'neovim'
+         'git'
+         'bc'
+         'htop'
+         'man-db'
+         'man-pages')

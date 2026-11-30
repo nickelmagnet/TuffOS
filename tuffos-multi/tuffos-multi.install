@@ -1,0 +1,25 @@
+post_install() {
+  if [ ! -f /etc/samba/smb.conf ]; then
+    mkdir -p /etc/samba
+    cat << 'EOF' > /etc/samba/smb.conf
+[global]
+   workgroup = WORKGROUP
+   server string = tuffOS Samba Server
+   security = user
+   map to guest = Bad User
+
+[Public]
+   path = /srv/samba/public
+   browsable = yes
+   writable = yes
+   guest ok = yes
+EOF
+    mkdir -p /srv/samba/public
+    chmod 1777 /srv/samba/public
+  fi
+  systemctl enable smb.service nmb.service 2>/dev/null || true
+}
+
+post_upgrade() {
+  post_install
+}
