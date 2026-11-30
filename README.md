@@ -14,8 +14,8 @@ A lightweight Arch Linux desktop spin with universal hardware support (Intel & A
 
 ## Option 1: Fresh Install (Bootable USB)
 
-1. Download **`tuffos-*-x86_64.iso`** from the [Releases](https://github.com/nickelmagnet/TuffOS/releases) page.
-2. Download it like a normal .iso
+1. Download **`iso file`** from the [Releases](https://github.com/nickelmagnet/TuffOS/releases) page.
+2. Install it like a normal .iso
 
 ---
 
